@@ -41,6 +41,12 @@ resource "google_cloud_run_v2_service" "this" {
     containers {
       image = var.image
 
+      // Default-empty renders null, so the image's own ENTRYPOINT (the published
+      // docker/entrypoint.sh, octane-runtime-substrate#14) and args are untouched and an existing
+      // live deploy sees no diff. Set per-deploy to override the entrypoint or pass flags.
+      command = length(var.command) > 0 ? var.command : null
+      args    = length(var.args) > 0 ? var.args : null
+
       resources {
         limits = {
           cpu    = var.cpu

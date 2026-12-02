@@ -95,3 +95,23 @@ variable "max_instance_count" {
   type    = number
   default = 3
 }
+
+variable "command" {
+  type        = list(string)
+  description = <<-EOT
+    Container entrypoint override — maps to Cloud Run v2 `containers.command`. Empty keeps the
+    image's own ENTRYPOINT (the published docker/entrypoint.sh, octane-runtime-substrate#14), so a
+    live deploy that passes nothing renders no `command` and is unchanged.
+  EOT
+  default     = []
+}
+
+variable "args" {
+  type        = list(string)
+  description = <<-EOT
+    Arguments passed to the container entrypoint — maps to Cloud Run v2 `containers.args`. Empty
+    renders no `args`, leaving live deploys unchanged; set per-deploy to pass flags through to the
+    entrypoint (octane-runtime-substrate#14).
+  EOT
+  default     = []
+}
