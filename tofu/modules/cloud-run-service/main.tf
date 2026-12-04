@@ -40,6 +40,8 @@ resource "google_cloud_run_v2_service" "this" {
 
     containers {
       image = var.image
+      // Null omits the attribute, leaving the image's CMD in force (see variables.tf `args`).
+      args = var.args
 
       resources {
         limits = {

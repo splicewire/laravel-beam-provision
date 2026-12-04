@@ -25,6 +25,23 @@ variable "image" {
   EOT
 }
 
+variable "args" {
+  type        = list(string)
+  description = <<-EOT
+    Container arguments (Cloud Run `args`), passed to the image's ENTRYPOINT in place of its CMD.
+
+    When the image's ENTRYPOINT is the beam-provision entrypoint stub, the first argument is the
+    container's role: `standalone` (migrate, then serve), `web` (serve only; refuses to boot with
+    central migrations pending) or `migrate` (migrate and exit). The stub falls back to `APP_ROLE`
+    and then `standalone` when no argument is given. This does not hold for an image that runs the
+    stub as its CMD: there `args` replaces the stub entirely.
+
+    Null (the default) omits `args` from the container entirely, so the image's own CMD applies and
+    an existing caller's rendered config is unchanged.
+  EOT
+  default     = null
+}
+
 variable "env_vars" {
   type        = map(string)
   description = "Plain (non-secret) environment variables for the service."
